@@ -1,0 +1,6 @@
+# Reproducible Extraction Instructions — The Chart Without a CSV
+
+1. Authenticate to the GA6 chart endpoint using session credentials stored in environment variables.
+2. Fetch the interactive chart HTML/SVG/JS payload from `/questionData`.
+3. Parse the chart's `assignment` identifier and decode each date code (D01, D02, ...) from the rendered SVG/script data series into whole-dollar integers.
+4. Write `report.json`, `README.md`, and `extract.txt` in a single atomic Git commit and submit the commit permalink.

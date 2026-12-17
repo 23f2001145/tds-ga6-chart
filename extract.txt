@@ -1,6 +1,8 @@
-# Reproducible Extraction Instructions — The Chart Without a CSV
+# Reproducible Extraction — The Chart Without a CSV
+# Method: gemini (gemini-3.5-flash-lite)
 
-1. Authenticate to the GA6 chart endpoint using session credentials stored in environment variables.
-2. Fetch the interactive chart HTML/SVG/JS payload from `/questionData`.
-3. Parse the chart's `assignment` identifier and decode each date code (D01, D02, ...) from the rendered SVG/script data series into whole-dollar integers.
-4. Write `report.json`, `README.md`, and `extract.txt` in a single atomic Git commit and submit the commit permalink.
+1. Fetch `/questionData` with environment-configured session credentials.
+2. Attempt deterministic regex extraction of `assignment` and `D01`–`D12` numeric series.
+3. Fall back to Gemini structured parsing with strict exact-value instructions and null guard.
+4. Validate hex `assignment` ID and all 12 integer keys (D01–D12) before committing.
+5. Commit `report.json`, `README.md`, and `extract.txt` atomically and submit the commit permalink.
